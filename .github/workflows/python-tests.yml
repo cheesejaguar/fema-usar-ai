@@ -21,3 +21,16 @@ jobs:
           pip install pytest
       - name: Run tests
         run: pytest
+
+  container:
+    name: Build application container
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build image without publishing
+        run: docker build --tag fema-usar-ai:ci .
